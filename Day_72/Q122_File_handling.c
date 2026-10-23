@@ -1,0 +1,28 @@
+/*
+Day: 72
+Date: 2026-10-23
+ Q122 (File Handling)
+Write a C program that opens an existing file (e.g., info.txt) and reads its contents using fgets(). The program should print all the lines to the console until EOF (end of file) is reached.*/
+
+
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    char str[100];
+
+    fp = fopen("info.txt", "r");
+
+    if (fp == NULL) {
+        printf("Error opening file!");
+        return 1;
+    }
+
+    while (fgets(str, sizeof(str), fp) != NULL) {
+        printf("%s", str);
+    }
+
+    fclose(fp);
+
+    return 0;
+}
